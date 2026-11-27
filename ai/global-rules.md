@@ -29,7 +29,7 @@
 - profile_core は Claude Code では SessionStart フックで `<personal-profile>` としてセッション冒頭に自動注入される。回答をパーソナライズする前提として常に使うこと（注入が見当たらない環境＝Codex 等では、会話開始時に ~/ai-memory/memory/profile/profile_core.md を読む）
 - 家族・住まい・信仰・価値観に関わる相談では、profile/ 配下の詳細ファイルもオンデマンドで参照する
 - 価値観の詳細（真実の源）は ~/my-memory/vault/20 Atomic/ にある。profile側に価値観を重複して書かない
-- 調べごと・判断の相談では ~/my-memory/vault/50 Records/出来事ログ/ のファイル名一覧を確認し、関連ノートがあればオンデマンドで読む（セッション終了時の自動抽出で蓄積される。特に重要な調査・判断はその場で /log-research）
+- 本人の判断のくせ・こだわり・価値観が関わる相談では ~/my-memory/vault/50 Records/私の傾向/ の題名一覧を確認し、関連する傾向があればオンデマンドで読む（セッション終了時の自動抽出で蓄積され、確認済みで繰り返し現れたものは profile_core の「価値観・スタイル」にも投影される）
 - 家計・資産・投資・設備投資（例: 蓄電池）の判断では ~/my-memory/vault/50 Records/家計/ を参照する（資産推移.md＝純資産と内訳の時系列、YYYY-MM.md＝月次の収支明細。MoneyForward由来。~/my-memory/automation/kakeibo-ingest.sh が生成）
 - 未反映の属性候補は `<pending-attribute-candidates>` として自動注入される（実体: ~/ai-memory/memory/profile/_attribute_candidates.md。注入がない環境では実体ファイルを直接確認する）。会話の冒頭で知らせ、「反映して」と言われたら vault エンティティ → profile_core.md の順に同期し、反映済みの行を削除する
 
