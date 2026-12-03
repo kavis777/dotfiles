@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-# Claude Code PostToolUse(Bash) hook → PR がレビューに出たら /frontend:full-review を回させる
+# Claude Code PostToolUse(Bash) hook → PR がレビューに出たらセルフレビューを回させる
 #
 # Bash で `gh pr ready`（--undo 以外）か、Draft でない `gh pr create` が通ったら、
-# 対象リポジトリの PR であれば「frontend:full-review をこの PR で実行せよ」を
+# TARGET_REPOS の PR には「frontend:full-review をこの PR で実行せよ」を、
+# それ以外のリポジトリの PR には「/pr-review のセルフレビューモードで見よ」（2026-12-03 追加）を
 # additionalContext としてセッションに差し込む。Draft で作った PR には何もしない。
 #
 # full-review は PR へ投稿する前（Phase 7c）で必ず止まって承認を求めるので、
@@ -119,19 +120,32 @@ def main():
     output = f"{resp.get('stdout', '')}\n{resp.get('stderr', '')}" if isinstance(resp, dict) else str(resp)
     cwd = payload.get("cwd") or os.getcwd()
 
-    targets = [u for u in find_prs(command, output, cwd) if PR_URL_RE.match(u).group(1) in TARGET_REPOS]
-    if not targets:
+    prs = find_prs(command, output, cwd)
+    # full-review のルールがあるリポジトリは full-review、それ以外は /pr-review のセルフレビュー（2026-12-03）
+    full_review = [u for u in prs if PR_URL_RE.match(u).group(1) in TARGET_REPOS]
+    self_review = [u for u in prs if u not in full_review]
+    if not prs:
         return
 
-    lines = "\n".join(f"- {u}" for u in targets)
-    context = (
-        "[pr-full-review フック] 次の PR がレビューに出せる状態（Draft でない）になった:\n"
-        f"{lines}\n"
-        "いまの依頼の手順を終えたら、ターンを終える前に、PR ごとに Skill ツールで "
-        "`frontend:full-review` を PR の URL を引数にして実行すること（複数あれば 1 件ずつ順に）。"
-        "full-review は PR へ投稿する前に案を出して止まるので、そこで川辺さんの承認を待つ。"
-        "川辺さんがこの PR のレビューは不要と言っている場合は回さない。"
-    )
+    parts = ["[pr-full-review フック] 次の PR がレビューに出せる状態（Draft でない）になった。"]
+    if full_review:
+        lines = "\n".join(f"- {u}" for u in full_review)
+        parts.append(
+            f"{lines}\n"
+            "いまの依頼の手順を終えたら、ターンを終える前に、PR ごとに Skill ツールで "
+            "`frontend:full-review` を PR の URL を引数にして実行すること（複数あれば 1 件ずつ順に）。"
+            "full-review は PR へ投稿する前に案を出して止まるので、そこで川辺さんの承認を待つ。"
+        )
+    if self_review:
+        lines = "\n".join(f"- {u}" for u in self_review)
+        parts.append(
+            f"{lines}\n"
+            "（full-review の対象外のリポジトリ）いまの依頼の手順を終えたら、ターンを終える前に、PR ごとに "
+            "Skill ツールで `pr-review` を PR の URL を引数にして実行し、セルフレビューモードで見ること"
+            "（複数あれば 1 件ずつ順に）。指摘は投稿せず修正案として出し、修正・コミットは川辺さんの承認を待つ。"
+        )
+    parts.append("川辺さんがこの PR のレビューは不要と言っている場合は回さない。")
+    context = "\n".join(parts)
     print(json.dumps({
         "hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": context}
     }, ensure_ascii=False))
