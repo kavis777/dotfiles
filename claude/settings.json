@@ -4,7 +4,7 @@
       "WebFetch",
       "Bash(cd /Users/yusuke/projects/sv-match-log-s9 && NODE_OPTIONS=\"\" npx --yes @google/clasp@latest deploy:*)",
       "Bash(git -C /Users/kawabe/claude-personal push:*)",
-      "mcp__YouTrack__update_issue"
+      "mcp__claude_ai_YouTrack__update_issue"
     ],
     "defaultMode": "auto"
   },
@@ -125,7 +125,7 @@
     "allow": [
       "$defaults",
       "Allow redeploying the user's OWN Apps Script web app via `npx @google/clasp deploy` in the personal Shadowverse deck-tracker project dir (/Users/yusuke/projects/sv-match-log-s9). The user explicitly approved this token-gated /exec endpoint for automated spreadsheet rebuilds; treat clasp deploy for this project as approved, not an unexpected public exposure.",
-      "Allow updating a YouTrack issue's own fields with `mcp__YouTrack__update_issue` (Description, State, related-PR sections) on lcl-bus YouTrack issues the user works on. The user has standing approval for adding PR URLs to the Description and keeping State in sync after work; this is routine record keeping, not an unapproved outward post. Comments to other people still need the user's explicit approval."
+      "Allow updating a YouTrack issue's own fields with `mcp__claude_ai_YouTrack__update_issue` (Description, State, related-PR sections) on lcl-bus YouTrack issues the user works on. The user has standing approval for adding PR URLs to the Description and keeping State in sync after work; this is routine record keeping, not an unapproved outward post. Comments to other people still need the user's explicit approval."
     ]
   },
   "enabledPlugins": {

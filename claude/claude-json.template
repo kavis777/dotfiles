@@ -16,13 +16,6 @@
       "type": "http",
       "url": "https://mcp.figma.com/mcp"
     },
-    "YouTrack": {
-      "type": "http",
-      "url": "https://lcl-bus.myjetbrains.com/mcp",
-      "headers": {
-        "Authorization": "<YouTrack Permanent Token (Bearer perm-... 形式)>"
-      }
-    },
     "youtrack-agile": {
       "type": "stdio",
       "command": "node",
