@@ -28,7 +28,7 @@
       "command": "node",
       "args": ["__HOME__/projects/youtrack-agile-mcp/index.mjs"],
       "env": {
-        "YOUTRACK_BASE_URL": "https://lcl-bus.myjetbrains.com/youtrack"
+        "YOUTRACK_BASE_URL": "https://lcl-bus.youtrack.cloud"
       }
     },
     "kibela": {

@@ -4,7 +4,7 @@ Slack の勤怠連絡とジョブカンの打刻を1コマンドでまとめて�
 
 出勤・昼休憩・退勤のたびに、Slack の勤怠チャンネルへ定型文を投稿し、別途ジョブカンを開いてログインして打刻する——という同じ事実の二重入力をなくすのが目的。片方を忘れると打刻漏れになるのを防ぐ。
 
-関連: YouTrack [kawabe-12](https://lcl-bus.myjetbrains.com/youtrack/issue/kawabe-12)
+関連: YouTrack [kawabe-12](https://lcl-bus.youtrack.cloud/issue/kawabe-12)
 
 ## 使い方
 
